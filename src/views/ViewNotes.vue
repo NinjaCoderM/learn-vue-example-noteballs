@@ -16,12 +16,20 @@
 
       <div class="field is-grouped is-grouped-right">
         <div class="control">
-          <button
-            @click="addNoteEx"
+          <button v-if="!editModus"
+            @click="addNote"
             :disabled="!newNote"
+            
             class="button is-link has-background-success"
           >
             Add New Note
+          </button>
+          <button v-if="editModus"
+            @click="storeNotes.saveEditNote"
+            :disabled="!newNote"
+            class="button is-link has-background-success"
+          >
+            Edit Note Save
           </button>
         </div>
       </div>
@@ -31,7 +39,8 @@
       v-for="note in notes"
       :key="note.id"
       :note="note"
-      @deleteClicked="deleteNoteEx"
+      @deleteClicked="storeNotes.deleteNote"
+      @editClicked="editNote"
     />
 
   </div>
@@ -51,19 +60,19 @@ import { storeToRefs } from 'pinia'
 /*
   notes
 */
-const newNote = ref('')
-const newNoteRef = ref(null)
-const storeNotes = useStoreNotes()
-const { notes } = storeToRefs(storeNotes)
 
-const addNoteEx = () => {
+const storeNotes = useStoreNotes()
+const newNoteRef = ref(null)
+const { notes, editModus, newNote } = storeToRefs(storeNotes)
+
+const addNote = () => {
   storeNotes.addNote(newNote.value)
-  newNote.value = '';
   newNoteRef.value.focus()
 }
 
-const deleteNoteEx = (idToDelete) => {
-  storeNotes.deleteNote(idToDelete)
+const editNote = (idToEdit) => {
+  storeNotes.editNote(idToEdit)
 }
+
 
 </script>

@@ -11,7 +11,9 @@
       </div>
     </div>
     <footer class="card-footer">
-      <a href="#" class="card-footer-item">Edit</a>
+      <a href="#" 
+        @click.prevent="handleEditClicked"
+        class="card-footer-item">Edit</a>
       <a
         @click.prevent="handleDeleteClicked"
         class="card-footer-item"
@@ -45,7 +47,7 @@
   emits
 */
 
-  const emit = defineEmits(['deleteClicked'])
+  const emit = defineEmits(['deleteClicked', 'editClicked'])
 
 /*
   character length
@@ -63,5 +65,8 @@
 
   const handleDeleteClicked = () => {
     emit('deleteClicked', props.note.id)
+  }
+  const handleEditClicked = () => {
+    emit('editClicked', props.note.id)
   }
 </script>

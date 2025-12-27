@@ -14,6 +14,11 @@ export const useStoreNotes = defineStore('storeNotes', () => {
     }
   ])
 
+  const editModus = ref(false);
+  const remEditID = ref('');
+  const newNote = ref('')
+
+
   const addNote = (content: string) => {
     let currentDate = new Date().getTime(),
         id = currentDate.toString()
@@ -24,7 +29,19 @@ export const useStoreNotes = defineStore('storeNotes', () => {
     }
 
     notes.value.unshift(note)
+    newNote.value = '';
     
+  }
+
+  const saveEditNote = () => {
+    const content = newNote.value
+    const note = notes.value.find(note => note.id === remEditID.value)
+    if (note) {
+      note.content = content
+    }
+    newNote.value = '';
+    editModus.value = false;
+    remEditID.value = ''
   }
 
 /*
@@ -35,5 +52,16 @@ export const useStoreNotes = defineStore('storeNotes', () => {
     notes.value = notes.value.filter(note => { return note.id !== idToDelete })
   }
 
-  return { notes, addNote, deleteNote }
+  const editNote = (idToEdit: string) => {
+    //notes.value = notes.value.filter(note => { return note.id !== idToEdit })
+    editModus.value = true;
+    remEditID.value = idToEdit
+    const note = notes.value.find(note => note.id === remEditID.value)
+    if (note) {
+      newNote.value = note.content
+    }
+  }
+  
+
+  return { notes, editModus, newNote,  addNote, deleteNote, editNote, saveEditNote }
 })
