@@ -18,6 +18,7 @@
           aria-label="menu"
           data-target="navbarBasicExample"
           role="button"
+          ref="ignoreOnOutside"
         >
           <span aria-hidden="true"></span>
           <span aria-hidden="true"></span>
@@ -67,8 +68,13 @@
 
   const showMobileNav = ref(false)
   const navbarMenuRef = ref(false)
+  const ignoreOnOutside = ref(false)
 
-  onClickOutside(navbarMenuRef, (event) => showMobileNav.value=false)
+  onClickOutside(
+      navbarMenuRef, 
+      (event) => showMobileNav.value=false, 
+      { ignore: [ignoreOnOutside] }
+    )
 </script>
 
 <style>
