@@ -30,11 +30,12 @@
         class="navbar-menu"
         :class="{ 'is-active' : showMobileNav }"
       >
-        <div class="navbar-end">
+        <div class="navbar-end" ref="navbarMenuRef">
           <RouterLink
             to="/"
             class="navbar-item"
             active-class="is-active"
+            @click="showMobileNav = false"
           >
             Notes
           </RouterLink>
@@ -42,6 +43,7 @@
             to="/stats"
             class="navbar-item"
             active-class="is-active"
+            @click="showMobileNav = false"
           >
             Stats
           </RouterLink>
@@ -57,12 +59,16 @@
 */
 
   import { ref } from 'vue'
+  import { onClickOutside } from '@vueuse/core';
 
 /*
   mobile nav
 */
 
   const showMobileNav = ref(false)
+  const navbarMenuRef = ref(false)
+
+  onClickOutside(navbarMenuRef, (event) => showMobileNav.value=false)
 </script>
 
 <style>
