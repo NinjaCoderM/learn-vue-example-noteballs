@@ -15,13 +15,19 @@
         @click.prevent="handleEditClicked"
         class="card-footer-item">Edit</a>
       <a
-        @click.prevent="handleDeleteClicked"
+        @click.prevent="modals.deleteNote = true"
         class="card-footer-item"
         href="#"
       >
         Delete
       </a>
     </footer>
+    <!-- v-model:noteId verwenden, wenn der Wert auch zurückkommt -->
+    <ModalDeleteNote 
+      v-if = "modals.deleteNote"
+      v-model = "modals.deleteNote"
+      :noteId = "note.id" 
+    />
   </div>
 </template>
 
@@ -30,7 +36,9 @@
   imports
 */
 
-  import { computed } from 'vue'
+  import { computed, reactive } from 'vue'
+  import ModalDeleteNote from './ModalDeleteNote.vue'
+
 
 /*
   props
@@ -69,4 +77,8 @@
   const handleEditClicked = () => {
     emit('editClicked', props.note.id)
   }
+
+  const modals = reactive({
+    deleteNote: false
+  })
 </script>
